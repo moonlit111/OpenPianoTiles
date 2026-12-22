@@ -1,0 +1,19 @@
+Salamander Grand Piano • Yamaha C5
+Recordings by Alexander Holm, licensed under Creative Commons Attribution 3.0.
+https://creativecommons.org/licenses/by/3.0/
+https://github.com/Tonejs/audio/tree/master/salamander
+Bundled offline bank uses 30 notes, left channel only, trimmed, normalized,
+resampled to 24 kHz, faded out and converted to signed 16-bit PCM.
+
+Fusion Pixel Font
+https://github.com/TakWolf/fusion-pixel-font
+SIL Open Font License 1.1. See font-licenses for the included notices.
+Repackaged from WOFF2 to SFNT for Android.
+
+Piano Echoes — MIDI transcriptions from the Moonlit111 piano library
+https://github.com/moonlit111/moonlit111.github.io/tree/7042b2c149700352fc184f966847101568f6f5f9/assets/midi
+66 album positions from 4 albums, 57 unique MIDI files. Original album order preserved.
+Transcribed with TransKun V2 Aug according to the upstream README. No original recordings included.
+The MIDI library is separate from the sampled instrument's CC BY license.
+Four original pixel covers drawn for OpenPianoTiles.
+

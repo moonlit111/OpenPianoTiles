@@ -1,0 +1,13 @@
+.gradle/
+.gradle-build.log
+.kotlin/
+.idea/
+.cxx/
+build/
+local.properties
+*.iml
+__pycache__/
+*.jks
+/dist/*.apk
+/dist/*.zip
+/Piano-Isle-Demo.zip

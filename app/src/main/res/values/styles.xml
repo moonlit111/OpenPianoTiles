@@ -1,0 +1,7 @@
+<resources>
+    <style name="PianoTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">#60baff</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:fontFamily">sans</item>
+    </style>
+</resources>

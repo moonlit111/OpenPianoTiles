@@ -1,0 +1,8 @@
+cmake_minimum_required(VERSION 3.22)
+project(piano)
+find_package(oboe REQUIRED CONFIG)
+add_library(piano SHARED piano.cpp)
+target_compile_features(piano PRIVATE cxx_std_17)
+target_compile_options(piano PRIVATE -O2 -Wall)
+target_link_libraries(piano PRIVATE oboe::oboe android log)
+target_link_options(piano PRIVATE "-Wl,-z,max-page-size=16384")

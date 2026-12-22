@@ -1,0 +1,123 @@
+{
+  "albums": {
+    "distinct_ids": 569,
+    "in_multiple_albums": 169,
+    "list_entries": 778,
+    "rows": 42,
+    "unknown_ids": 0
+  },
+  "banks": {
+    "bass": {
+      "pitch_labels": 35,
+      "samples": 35,
+      "unique_labels": 35
+    },
+    "bass2": {
+      "pitch_labels": 40,
+      "samples": 40,
+      "unique_labels": 40
+    },
+    "drum": {
+      "pitch_labels": 19,
+      "samples": 19,
+      "unique_labels": 19
+    },
+    "piano": {
+      "pitch_labels": 88,
+      "samples": 90,
+      "unique_labels": 90
+    }
+  },
+  "music": {
+    "equal_raw_duration_pairs": 4096,
+    "files": 1530,
+    "files_with_audition": 53,
+    "files_with_dot_chords_in_first_voice": 1443,
+    "group_prefix_files_in_first_voice": {
+      "10": 2,
+      "3": 22,
+      "5": 931,
+      "6": 271,
+      "7": 726,
+      "8": 270,
+      "9": 127
+    },
+    "midi_files": 0,
+    "note_units": {
+      "H": 256,
+      "I": 128,
+      "J": 64,
+      "K": 32,
+      "L": 16,
+      "M": 8,
+      "N": 4,
+      "O": 2,
+      "P": 1
+    },
+    "rest_units": {
+      "Q": 256,
+      "R": 128,
+      "S": 64,
+      "T": 32,
+      "U": 16,
+      "V": 8,
+      "W": 4,
+      "X": 2,
+      "Y": 1
+    },
+    "section_count_histogram": {
+      "1": 29,
+      "3": 1485,
+      "4": 2,
+      "5": 3,
+      "8": 1,
+      "9": 10
+    },
+    "section_fields": [
+      "alternatives",
+      "baseBeats",
+      "bpm",
+      "id",
+      "instruments",
+      "scores"
+    ],
+    "sections": 4605,
+    "sections_with_explicit_bpm": 35,
+    "unequal_raw_duration_pairs": 372,
+    "voice_count_histogram": {
+      "1": 106,
+      "2": 4468,
+      "3": 30,
+      "4": 1
+    }
+  },
+  "sha256": "0f3721beeb3be39d883be70d31c2c0f7663682dc1b2742eb73a397ff9834003e",
+  "song_table": {
+    "config_distinct_filenames": 1513,
+    "config_rows": 4579,
+    "config_rows_with_acceleration": 14,
+    "first_config_bpm_differs_from_file": 84,
+    "json_not_matched_by_filename": 21,
+    "matches_by_exact_filename": 1509,
+    "mids_with_at_least_one_exact_match": 1511,
+    "mids_with_multiple_bpm_values": 62,
+    "numeric_mid": 1515,
+    "playmark_histogram": {
+      "1": 6,
+      "3": 793,
+      "blank": 716
+    },
+    "ratio_agrees_with_bpm_over_unit_within_0.01": 4408,
+    "rows_per_mid_histogram": {
+      "1": 17,
+      "3": 1482,
+      "4": 2,
+      "5": 4,
+      "8": 2,
+      "9": 8
+    },
+    "single_mark_mids_with_dot_chords_in_first_voice": 2,
+    "speed_fields_complete": 4534,
+    "unmatched_config_names": 4
+  }
+}
