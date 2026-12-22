@@ -30,7 +30,7 @@ data class Pulse(val startMs: Int, val bpm: Double, val phaseMs: Int, val weight
 
 private fun List<Pulse>.pulseAt(ms: Int) = lastOrNull { it.startMs <= ms }
 
-data class Chart(val tiles: List<Tile>, val seed: Int, val version: Int = 11,
+data class Chart(val tiles: List<Tile>, val seed: Int, val version: Int = 12,
                  val pulses: List<Pulse>? = null, val difficulty: Difficulty = Difficulty.STANDARD,
                  val rowMs: Double = ROW_MS.toDouble()) {
     fun position(ms: Double) = ms / rowMs
@@ -60,8 +60,8 @@ private class TempoMap(private val music: Music) {
     }
 }
 
-// Keep the clock and all note offsets intact. In a sustained rush, attach
-// one weak subdivision to the preceding tap. Layout never changes this grouping.
+// Group in original MIDI time before optional beat alignment. In a sustained
+// rush, attach one weak subdivision to the preceding tap.
 private fun tapStarts(notes: List<Note>, at: IntArray, assist: Boolean, pulses: List<Pulse>?,
                       difficulty: Difficulty): List<Int> {
     val window = difficulty.mergeMs
@@ -110,7 +110,7 @@ private fun tapStarts(notes: List<Note>, at: IntArray, assist: Boolean, pulses: 
 
 @JvmOverloads
 fun makeChart(data: ByteArray, assist: Boolean = true, pulses: List<Pulse>? = null,
-              difficulty: Difficulty = Difficulty.STANDARD): Chart {
+              difficulty: Difficulty = Difficulty.STANDARD, alignBeats: Boolean = true): Chart {
     val music = Midi(data).read()
     val clock = TempoMap(music)
     val notes = music.notes
@@ -124,14 +124,14 @@ fun makeChart(data: ByteArray, assist: Boolean = true, pulses: List<Pulse>? = nu
         if (notes[i].keyUp < 0) 0 else (clock.ms(notes[i].keyUp)-at[i]).coerceIn(0,16000)
     }
     val base = tapStarts(notes, at, assist, pulses, difficulty)
-    val starts = phraseStarts(base,notes,at,held,difficulty,beat)
-    val rhythm = beat.fit(starts,at)
-    val beats = rhythm.boundaries(starts,at)
-    // A full tap key must fit even between the two closest playable onsets.
-    // Pick one speed for the whole chart, ignoring notes inside a tap group.
-    var rowMs = rhythm.rowMs.roundToInt()
-    for (i in 1 until starts.lastIndex) {
-        rowMs = minOf(rowMs,at[starts[i]]-at[starts[i-1]])
+    val phrases = phraseStarts(base,notes,at,held,difficulty,beat)
+    val rhythm = beat.fit(phrases,at)
+    val grid = if (alignBeats) BeatGrid.create(phrases,at,notes,held,rhythm,difficulty,assist) else null
+    val starts = grid?.starts ?: phrases
+    // Keep the 0.2.4 layout for free timing and unsupported subdivisions.
+    val beats = if (grid == null) rhythm.boundaries(starts,at) else DoubleArray(0)
+    val rowMs = grid?.step ?: (1 until starts.lastIndex).fold(rhythm.rowMs.roundToInt()) { row, i ->
+        minOf(row,at[starts[i]]-at[starts[i-1]])
     }
     val tiles = ArrayList<Tile>(starts.size-1)
     for (index in 0 until starts.lastIndex) {
@@ -146,28 +146,26 @@ fun makeChart(data: ByteArray, assist: Boolean = true, pulses: List<Pulse>? = nu
         }
         // Geometry and articulation are independent. Look only at the attack
         // chord before CC64, not the tail of a later accompaniment note.
-        val gapMs = if (end < at.size) at[end]-start else Int.MAX_VALUE
-        val span = if (index < beats.lastIndex) beats[index+1]-beats[index] else Double.POSITIVE_INFINITY
         var heldMs = 0
         for (i in next until next+tones.size) {
             if (at[i]-start >= 40) break
             heldMs = maxOf(heldMs,held[i])
         }
         val sound = tones.maxOf { it.offset + it.duration }
-        val heldRows = minOf(gapMs,heldMs)/rhythm.rowMs
-        val soundingRows = minOf(gapMs,sound)/rhythm.rowMs
-        // Short attacks stay plain even with a little pedal or a gap. Require
-        // a full two-row phrase, or substantial independently sustained audio.
-        val long = span >= 1.9 && ((heldRows >= 1.75 && minOf(gapMs,heldMs) >= 400) ||
-            (soundingRows >= 3.25 && (heldMs > 0 || tones.last().offset >= rhythm.rowMs)))
-        // Absolute times prevent drift. Silence becomes empty space and never
-        // stretches a tap into a hold. A sustain ends by the next onset.
-        val time = start-at[0]
-        val duration = if (long) minOf(gapMs,sound) else rowMs
+        val time = grid?.times?.get(index) ?: (start-at[0])
+        val duration = grid?.duration(index,heldMs,sound,tones.last().offset) ?: run {
+            val gap = if (end < at.size) at[end]-start else Int.MAX_VALUE
+            val span = if (index < beats.lastIndex) beats[index+1]-beats[index] else Double.POSITIVE_INFINITY
+            val heldRows = minOf(gap,heldMs)/rhythm.rowMs
+            val soundingRows = minOf(gap,sound)/rhythm.rowMs
+            val long = span >= 1.9 && ((heldRows >= 1.75 && minOf(gap,heldMs) >= 400) ||
+                (soundingRows >= 3.25 && (heldMs > 0 || tones.last().offset >= rhythm.rowMs)))
+            if (long) minOf(gap,sound) else rowMs
+        }
         random = random * 1664525 + 1013904223
         val lane = when {
             tiles.isEmpty() -> 1
-            start - at[0] - tiles.last().time < 265 -> {
+            time - tiles.last().time < 265 -> {
                 // Alternate thumbs on quick runs.
                 val inner = if (lastLane < 2) 2 else 1
                 val outer = if (inner == 2) 3 else 0
@@ -184,7 +182,7 @@ fun makeChart(data: ByteArray, assist: Boolean = true, pulses: List<Pulse>? = nu
                 if (choice >= lastLane) choice+1 else choice
             }
         }
-        tiles.add(Tile(lane, time, tones, time+duration, long, rowMs))
+        tiles.add(Tile(lane, time, tones, time+duration, duration > rowMs, rowMs))
         lastLane = lane
     }
     // The playing clock starts on the first tap, after any leading silence.

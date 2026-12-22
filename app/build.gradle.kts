@@ -13,8 +13,8 @@ android {
         applicationId = "org.openpianotiles"
         minSdk = 24
         targetSdk = 35
-        versionCode = 15
-        versionName = "0.2.4"
+        versionCode = 16
+        versionName = "0.2.5"
         ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86_64") }
         externalNativeBuild { cmake { arguments += "-DANDROID_STL=c++_shared" } }
     }

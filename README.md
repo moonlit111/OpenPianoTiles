@@ -1,6 +1,13 @@
 # OpenPianoTiles
 
-[下载 Android 0.2.4 个人版](dist/OpenPianoTiles-0.2.4.apk) · [演奏截图](preview/Play-0.2.4.png) · [卡农变奏 MIDI](app/src/main/assets/songs/canon.mid) · [架构与开发计划](ARCHITECTURE.md)
+[下载 Android 0.2.5 个人版](dist/OpenPianoTiles-0.2.5.apk) · [节拍对齐前后对比](preview/Play-0.2.5.png) · [卡农变奏 MIDI](app/src/main/assets/songs/canon.mid) · [架构与开发计划](ARCHITECTURE.md)
+
+## 0.2.5 更新
+
+- 新增「设置 → 节拍对齐」，默认开启。内置曲和本地 MIDI 都会在选曲时重新排谱，无需再次导入。关闭后恢复 0.2.4 的点击时机和排版。
+- 每首歌保持匀速，普通块统一等高。节拍清楚的乐句会小幅调整点击时机，单次最多移动 38 毫秒。自由节奏和较长休止仍可能留白。
+- 点击才触发音组，和弦和伴奏保留组内时间差。关闭「密集段减键」或使用专家档，节拍对齐不会额外合并点击。长条仍只需轻点一次。
+- 66 首内置曲在标准档、开启密集段减键时，相邻块间的空隙减少了 57.0%，其中至少一行的空隙减少了 25.3%。长条占比从 22.1% 增至 25.7%。
 
 ## 0.2.4 更新
 

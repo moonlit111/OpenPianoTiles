@@ -153,6 +153,11 @@ fun SettingsPanel(settings: Settings, change: (Settings) -> Unit, close: () -> U
                 Gap(5)
                 Line()
                 DifficultySetting(settings.difficulty) { change(settings.copy(difficulty=it)) }
+                PreferenceSwitch("节拍对齐", R.drawable.ic_list, settings.alignBeats) {
+                    change(settings.copy(alignBeats=!settings.alignBeats))
+                }
+                Label("微调点击时机，关闭后保留原节奏",14,p.muted)
+                Gap(4)
                 PreferenceSwitch("密集段减键", R.drawable.ic_speed, settings.assist) {
                     change(settings.copy(assist=!settings.assist))
                 }
